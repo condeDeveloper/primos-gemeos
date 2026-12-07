@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    name: testes (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # `shell: bash` nao e enfeite: no PowerShell do runner o glob chega ao
+      # node como texto literal e ele procura um arquivo com asterisco no nome.
+      - name: "o nucleo, o juiz e os numeros do README"
+        shell: bash
+        run: node --test testes/nucleo.test.js testes/juiz.test.js testes/medidas.test.js
+
+  medidas:
+    name: tabelas do README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: "as varreduras caras, uma vez so"
+        run: node --test testes/pesados.test.js
+      - name: "a tabela ate 10^9"
+        run: node ferramentas/medidor.js decadas 9
+      - name: "a corrida contra os primos a distancia 4 ate 10^9"
+        run: node ferramentas/medidor.js corrida 9
+      - name: "a constante dos gemeos"
+        run: node ferramentas/medidor.js constante
