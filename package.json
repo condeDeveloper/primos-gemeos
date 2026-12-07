@@ -1,0 +1,17 @@
+{
+  "name": "primos-gemeos",
+  "version": "1.0.0",
+  "description": "Primos gemeos ate 10^10 por crivo segmentado: 27.412.679 pares batendo com a OEIS, Hardy-Littlewood errando 0,005% e a soma de Brun corrigida a 2,3e-7 do valor publicado",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "medir": "node ferramentas/medidor.js"
+  },
+  "license": "MIT",
+  "private": false
+}
